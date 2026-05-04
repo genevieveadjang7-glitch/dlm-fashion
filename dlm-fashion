@@ -1,0 +1,191 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLM Fashion</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #0a0a0a;
+    color: white;
+}
+
+header {
+    background: black;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    color: red;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 20px;
+}
+
+.product {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid red;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+select, input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 10px 0;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.price {
+    color: #00ff88;
+    font-weight: bold;
+}
+</style>
+
+<script>
+function commander(id, produit, prix) {
+    let taille = document.getElementById("taille"+id).value;
+    let couleur = document.getElementById("couleur"+id).value;
+    let perso = document.getElementById("perso"+id).value;
+
+    let numero = "22870302010";
+
+    let message =
+" DLM FASHION \n\n" +
+"Produit : " + produit + "\n" +
+"Prix : " + prix + " FCFA\n" +
+"Taille : " + taille + "\n" +
+"Couleur : " + couleur + "\n" +
+"Personnalisation : " + perso;
+
+    let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1> DLM Fashion</h1>
+    <p>Design • Luxe • Mode</p>
+</header>
+
+<main>
+
+<div class="products">
+
+<!-- T-SHIRT -->
+<div class="product">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="T-shirt">
+    <h3>T-shirt personnalisé</h3>
+    <p class="price">7000 FCFA</p>
+
+    <select id="taille1">
+        <option>S</option><option>M</option><option>L</option><option>XL</option>
+    </select>
+
+    <select id="couleur1">
+        <option>Noir</option><option>Blanc</option><option>Rouge</option>
+    </select>
+
+    <input type="text" id="perso1" placeholder="Nom / image">
+
+    <button onclick="commander(1,'T-shirt personnalisé',7000)">Commander</button>
+</div>
+
+<!-- DEBARDEUR -->
+<div class="product">
+    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990" alt="Débardeur">
+    <h3>Débardeur personnalisé</h3>
+    <p class="price">6000 FCFA</p>
+
+    <select id="taille2">
+        <option>S</option><option>M</option><option>L</option>
+    </select>
+
+    <select id="couleur2">
+        <option>Noir</option><option>Blanc</option>
+    </select>
+
+    <input type="text" id="perso2" placeholder="Personnalisation">
+
+    <button onclick="commander(2,'Débardeur personnalisé',6000)">Commander</button>
+</div>
+
+<!-- MONTRE -->
+<div class="product">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Montre">
+    <h3>Montre tendance</h3>
+    <p class="price">8000 FCFA</p>
+
+    <select id="couleur3">
+        <option>Noir</option><option>Argent</option>
+    </select>
+
+    <input type="hidden" id="taille3" value="Standard">
+    <input type="hidden" id="perso3" value="Aucune">
+
+    <button onclick="commander(3,'Montre',8000)">Commander</button>
+</div>
+
+<!-- PARFUM -->
+<div class="product">
+    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Parfum">
+    <h3>Parfum original</h3>
+    <p class="price">10000 FCFA</p>
+
+    <select id="couleur4">
+        <option>Homme</option><option>Femme</option>
+    </select>
+
+    <input type="hidden" id="taille4" value="Standard">
+    <input type="hidden" id="perso4" value="Aucune">
+
+    <button onclick="commander(4,'Parfum',10000)">Commander</button>
+</div>
+
+</div>
+
+</main>
+
+<footer style="text-align:center; padding:20px;">
+    <p> Paiement :</p>
+    <p>✔ Mix by YAS : 70302010</p>
+    <p>✔ Flooz : 96545094</p>
+    <p> WhatsApp : 70302010</p>
+</footer>
+
+</body>
+</html>
